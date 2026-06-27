@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==================== HEADER ==================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(138, 43, 226, 0.25);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 20px #ff00ff;
+}
+
+.accent { color: #00bfff; }
+
+/* Menú */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-link {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 15px #ff00ff;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #ff00ff, #00bfff);
+    transition: width 0.4s ease;
+}
+
+.nav-link:hover::after { width: 100%; }
+
+/* ==================== HERO ==================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(138, 43, 226, 0.18), transparent 70%);
+    padding-top: 80px;        /* Espacio para header */
+    padding-bottom: 50px;
+}
+
+.hero-content {
+    max-width: 1100px;
+    padding: 0 20px;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #ff00ff, #c026d3, #8a2be2, #00bfff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: neon-text 3s ease-in-out infinite alternate;
+    text-shadow: 0 0 25px rgba(255, 0, 255, 0.6),
+                 0 0 50px rgba(138, 43, 226, 0.4);
+}
+.subtitle {
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+    font-weight: 300;
+    color: #ddd;
+}
+
+.description {
+    font-size: 1.3rem;
+    line-height: 1.75;
+    max-width: 720px;
+    margin: 0 auto 45px;
+    color: #bbbbbb;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 16px 38px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff00ff, #8a2be2);
+    color: white;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 45px rgba(255, 0, 255, 0.9);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #00bfff;
+    border: 2px solid #00bfff;
+}
+
+.btn-secondary:hover {
+    background: #00bfff;
+    color: white;
+}
+
+/* Redes Sociales */
+.social-section {
+    margin-top: 40px;
+}
+
+.social-title {
+    font-size: 1.4rem;
+    color: #aaaaaa;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+.social-icon {
+    font-size: 2.3rem;
+    color: #888;
+    transition: all 0.4s ease;
+}
+
+.social-icon:hover {
+    color: #ff00ff;
+    transform: translateY(-8px) scale(1.2);
+    text-shadow: 0 0 20px #ff00ff;
+}
+
+.social-icon:nth-child(2):hover { color: #1db954; } /* Spotify */
+.social-icon:nth-child(3):hover { color: #ff0000; } /* YouTube */
+.social-icon:nth-child(4):hover { color: #000000; } /* TikTok */
+
+/* FOOTER */
+footer {
+    background: #050505;
+    padding: 70px 20px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.footer-content p {
+    margin: 10px 0;
+    color: #888;
+    font-size: 1.05rem;
+}
+
+/* Animaciones */
+@keyframes neon-text {
+    from {
+        text-shadow: 0 0 20px rgba(255, 0, 255, 0.5),
+                     0 0 40px rgba(138, 43, 226, 0.4);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(255, 0, 255, 0.7),
+                     0 0 60px rgba(0, 191, 255, 0.5),
+                     0 0 80px rgba(138, 43, 226, 0.3);
+    }
+}
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .nav-container {
+        height: 70px;
+    }
+    .main-title {
+        font-size: 4.2rem;
+    }
+    .subtitle {
+        font-size: 1.7rem;
+    }
+    .description {
+        font-size: 1.15rem;
+    }
+    .menu {
+        gap: 20px;
+    }
+    .nav-link {
+        font-size: 1rem;
+    }
+    .social-links {
+        gap: 25px;
+    }
+    .social-icon {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 3.4rem;
+    }
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+        width: 80%;
+        text-align: center;
+    }
+}
